@@ -3,11 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:onward/core/providers/theme_provider.dart';
 import 'package:onward/core/theme/app_theme.dart';
 import 'package:onward/features/auth/presentation/screens/auth_gate_screen.dart';
-import 'package:onward/features/auth/presentation/screens/auth_test_screen.dart';
 import 'package:onward/features/habits/domain/entities/habit_entity.dart';
 import 'package:onward/features/habits/presentation/screens/add_edit_habit_screen.dart';
 import 'package:onward/features/habits/presentation/screens/habit_detail_screen.dart';
-import 'package:onward/features/habits/presentation/screens/home_screen.dart';
 import 'package:onward/features/habits/presentation/screens/settings_screen.dart';
 
 class MyApp extends ConsumerWidget {

@@ -1,6 +1,7 @@
 import 'package:onward/features/habits/data/remote/datasources/firestore_habit_datasource.dart';
 import 'package:onward/features/habits/data/remote/models/habit_cloud_model.dart';
 import 'package:onward/features/habits/data/remote/models/habit_completion_cloud_model.dart';
+import 'package:onward/features/habits/domain/entities/habit_entity.dart';
 import 'package:onward/features/habits/domain/repositories/habit_repository.dart';
 
 class HabitSyncService {
@@ -70,5 +71,16 @@ class HabitSyncService {
 
   Future<void> clearLocalData() async {
     await localRepository.clearAllData();
+  }
+
+  Future<void> deleteHabitFromCloud({
+    required String uid,
+    required String cloudId,
+  }) async {
+    await firestoreDataSource.deleteHabit(uid: uid, cloudId: cloudId);
+  }
+
+  Future<List<HabitEntity>> getLocalHabits() async {
+    return localRepository.getAllHabits();
   }
 }

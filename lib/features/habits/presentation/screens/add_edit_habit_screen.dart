@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:onward/core/database/database_provider.dart';
 import 'package:onward/features/habits/domain/entities/habit_entity.dart';
 import 'package:onward/features/habits/presentation/providers/habit_providers.dart';
 
@@ -39,12 +38,13 @@ class _AddEditHabitScreenState extends ConsumerState<AddEditHabitScreen> {
 
     setState(() => _isSaving = true);
 
-    final repo = ref.read(habitRepositoryProvider);
+    final notifier = ref.read(habitsProvider.notifier);
 
     if (_isEditMode) {
-      await repo.updateHabit(widget.habit!.id, _nameController.text.trim());
+      await notifier.updateHabit(
+          widget.habit!.id, _nameController.text.trim());
     } else {
-      await repo.addHabit(_nameController.text.trim());
+      await notifier.addHabit(_nameController.text.trim());
     }
 
     setState(() => _isSaving = false);
@@ -75,13 +75,9 @@ class _AddEditHabitScreenState extends ConsumerState<AddEditHabitScreen> {
 
     if (confirm != true) return;
 
-    final repo = ref.read(habitRepositoryProvider);
-    await repo.deleteHabit(widget.habit!.id);
+    await ref.read(habitsProvider.notifier).deleteHabit(widget.habit!.id);
 
-    if (mounted) {
-      ref.invalidate(habitsProvider);
-      Navigator.popUntil(context, ModalRoute.withName('/'));
-    }
+    if (mounted) Navigator.popUntil(context, ModalRoute.withName('/'));
   }
 
   @override

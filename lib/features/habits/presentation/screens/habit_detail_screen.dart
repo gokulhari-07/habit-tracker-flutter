@@ -234,18 +234,7 @@ class _CalendarSection extends ConsumerWidget {
               isCompleted: isCompleted,
               isToday: isToday,
               isFuture: isFuture,
-              onTap: null, //disabled like this tmporarily and will do the proper refactoring later. 
-              // onTap: isFuture
-              //     ? null
-              //     : () async {
-              //         await ref
-              //             .read(habitsProvider.notifier)
-              //             .toggleHabitCompletion(
-              //               habitId: habit.id,
-              //               date: date,
-              //               isCompleted: !isCompleted,
-              //             );
-              //       },
+              onTap: null,
             );
           },
         ),
